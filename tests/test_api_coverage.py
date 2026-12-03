@@ -12,8 +12,16 @@ def _make_client_with_recorder():
     client = Api("http://localhost:3000", token="test_token")
     calls = []
 
-    def fake_request(method, url, headers=None, params=None, json=None):
-        calls.append({"method": method, "url": url, "params": params, "json": json})
+    def fake_request(method, url, headers=None, params=None, json=None, timeout=None):
+        calls.append(
+            {
+                "method": method,
+                "url": url,
+                "params": params,
+                "json": json,
+                "timeout": timeout,
+            }
+        )
         resp = MagicMock()
         resp.status_code = 200
         resp.json.return_value = {"ok": True}
@@ -22,6 +30,12 @@ def _make_client_with_recorder():
 
     client._session.request = fake_request  # type: ignore[method-assign]
     return client, calls
+
+
+def test_requests_carry_a_timeout():
+    client, calls = _make_client_with_recorder()
+    client.find_duplicates("people", ids=["1"])
+    assert calls[-1]["timeout"] == 30
 
 
 @pytest.mark.concept("TWENTY-001")

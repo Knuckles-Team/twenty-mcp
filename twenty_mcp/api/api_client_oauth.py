@@ -91,7 +91,7 @@ class OauthApi(ApiClientBase):
         else:
             url = urljoin(self.base_url, endpoint)
 
-        response = self._session.post(url, data=data)
+        response = self._session.post(url, data=data, timeout=30)
         if response.status_code >= 400:
             raise Exception(f"OAuth/Token error: {response.status_code}")
 
