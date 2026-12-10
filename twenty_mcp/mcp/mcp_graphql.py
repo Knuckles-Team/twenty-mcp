@@ -112,7 +112,7 @@ def register_graphql_tools(mcp: FastMCP):
             from twenty_mcp.auth import get_client
 
             metadata_client = get_client()
-        except Exception as e:  # pragma: no cover - defensive
+        except Exception as e:
             return {
                 "error": f"Failed to discover Twenty metadata: {type(e).__name__}",
             }

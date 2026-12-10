@@ -1,5 +1,6 @@
 """Tests for the new REST/metadata coverage methods on the Twenty Api client."""
 
+from typing import Any, cast
 from unittest.mock import MagicMock, patch
 
 import pytest
@@ -28,7 +29,9 @@ def _make_client_with_recorder():
         resp.text = '{"ok": true}'
         return resp
 
-    client._session.request = fake_request  # type: ignore[method-assign]
+    # The test replaces the session's request method on purpose; the cast
+    # makes that dynamic patching explicit.
+    cast(Any, client._session).request = fake_request
     return client, calls
 
 
