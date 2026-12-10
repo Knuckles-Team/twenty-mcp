@@ -106,3 +106,20 @@ def test_discover_uses_graphql_introspection_when_available():
     assert result["source"] == "graphql-introspection"
     assert result["schema"] == schema
     metadata_client.get_metadata.assert_not_called()
+
+
+def test_discover_reports_error_when_metadata_client_unavailable():
+    """get_client() fails -> the typed discovery error, never an unhandled raise."""
+    fn = _get_discover_fn()
+
+    gql_client = MagicMock()
+    gql_client.execute_gql.side_effect = Exception(
+        "GraphQL introspection has been disabled"
+    )
+
+    with patch(
+        "twenty_mcp.auth.get_client", side_effect=RuntimeError("no credentials")
+    ):
+        result = asyncio.run(fn(type_name=None, client=gql_client, ctx=None))
+
+    assert result == {"error": "Failed to discover Twenty metadata: RuntimeError"}
