@@ -22,6 +22,7 @@ The connector owns the object endpoint `/graphql` and the core endpoint `/metada
 ## Delivery mapping
 
 Component: twenty-mcp connector
+Part: conn.business.twenty-mcp — twenty-mcp
 
 Code: ../../twenty_mcp/__init__.py
 

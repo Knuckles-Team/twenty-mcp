@@ -9,6 +9,7 @@ The `twenty-mcp` server serves its packaged skills, prompts and ontology to any 
 ## Delivery mapping
 
 Component: twenty-mcp connector
+Part: conn.business.twenty-mcp — twenty-mcp
 
 Code: ../../twenty_mcp/__init__.py
 
