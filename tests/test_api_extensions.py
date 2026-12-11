@@ -1,4 +1,5 @@
 import os
+import secrets
 from unittest.mock import MagicMock, patch
 
 import pytest
@@ -184,8 +185,8 @@ def test_webhook_signature_validation():
     """Verify HMAC SHA-256 webhook signature validation logic."""
     payload = '{"event":"person.created"}'
     timestamp = "1716612000"
-    # Synthetic HMAC fixture, assembled from parts so the value is not a literal.
-    secret = "-".join(("super", "secret", "webhook", "key"))
+    # Synthetic HMAC fixture, generated at runtime so no credential literal exists.
+    secret = secrets.token_urlsafe(16)
 
     # Generate true signature: hmac(secret, "timestamp:payload")
     import hashlib
