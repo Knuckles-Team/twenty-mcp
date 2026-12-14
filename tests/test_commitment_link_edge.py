@@ -1,7 +1,7 @@
 """CONN-TWENTY-MCP-R003: a company links to the customer key of its web domain."""
 
 import pytest
-from link_support import emit, key_nodes, link_edges
+from link_support import emit, key_nodes, link_edges, served_declaration
 from scion_sdk.ingest.live_declaration import load_declaration
 from scion_sdk.links import declaration_problem, get_contract, normalize_key
 
@@ -63,3 +63,16 @@ def test_an_unusable_key_refuses_one_edge_and_not_the_run() -> None:
     (sample,) = report.link_refusal_samples
     assert (sample.record_id, sample.code) == ("c-1", "LINK_KEY_INVALID")
     assert {source for source, _, _ in link_edges(changes)} == {"c-2"}
+
+
+@pytest.mark.spec("CONN-TWENTY-MCP-R003")
+def test_the_served_resources_declare_the_edge() -> None:
+    """The declaration read back from connector://resources keeps the edge."""
+    spec = served_declaration(PACKAGE).source(SOURCE)
+    assert spec is not None
+    (edge,) = spec.edges
+    assert (edge.contract, edge.role, edge.relationship) == (
+        "customer-commitment-link",
+        "reference",
+        "commitsService",
+    )

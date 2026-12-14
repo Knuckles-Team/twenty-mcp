@@ -16,7 +16,7 @@ Run `uv run pytest tests` and `pre-commit run --all-files` from the repository r
 
 ## Row test entries
 
-- `CONN-TWENTY-MCP-R002`: `tests/test_scion_sdk_line.py::test_the_scion_sdk_line_is_served` — parses pyproject.toml, asserts every scion-sdk requirement holds >=0.17.0,<0.18, reads uv.lock for a resolved 0.17.x scion-sdk, and imports the SDK RefusalError the served refusals ride on.
+- `CONN-TWENTY-MCP-R002`: `tests/test_scion_sdk_line.py::test_the_scion_sdk_line_is_served` — parses pyproject.toml, asserts every scion-sdk requirement holds >=0.17.1,<0.18, reads uv.lock for a resolved 0.17.x scion-sdk, and imports the SDK RefusalError the served refusals ride on.
 - `CONN-TWENTY-MCP-R003`: `tests/test_commitment_link_edge.py::test_the_emitted_key_is_the_contracts_own_key` — serves recorded records through the real sync runner and asserts the key node and the edge match the contract key for each spelling; `test_an_unusable_key_refuses_one_edge_and_not_the_run` asserts one per-edge refusal with a completed run.
 
 ## Failure modes
