@@ -16,10 +16,12 @@ Run `uv run pytest tests` and `pre-commit run --all-files` from the repository r
 
 ## Row test entries
 
-- `CONN-TWENTY-MCP-R002`: `tests/test_scion_0_16.py::test_the_scion_sdk_0_16_line_is_served` — parses pyproject.toml, asserts every scion-sdk requirement holds >=0.16.0,<0.17, reads uv.lock for a resolved 0.16.x scion-sdk, and imports the SDK RefusalError the served refusals ride on.
+- `CONN-TWENTY-MCP-R002`: `tests/test_scion_sdk_line.py::test_the_scion_sdk_line_is_served` — parses pyproject.toml, asserts every scion-sdk requirement holds >=0.17.0,<0.18, reads uv.lock for a resolved 0.17.x scion-sdk, and imports the SDK RefusalError the served refusals ride on.
+- `CONN-TWENTY-MCP-R003`: `tests/test_commitment_link_edge.py::test_the_emitted_key_is_the_contracts_own_key` — serves recorded records through the real sync runner and asserts the key node and the edge match the contract key for each spelling; `test_an_unusable_key_refuses_one_edge_and_not_the_run` asserts one per-edge refusal with a completed run.
 
 ## Failure modes
 
 | Row | Invalid input | Missing dependency | Concurrency or race | Partial failure | Retry and idempotency | Timeout or limit | Authz boundary | Upgrade, migration, rollback |
 |---|---|---|---|---|---|---|---|---|
-| `CONN-TWENTY-MCP-R002` | n/a: the row reads a manifest and a lock, it takes no input | n/a: the dependency set is fixed by pyproject.toml | n/a: resolution is single-threaded at build time | n/a: the manifest and the lock resolve whole or not at all | n/a: reading them is a pure read | n/a: no I/O beyond the local files | n/a: the row holds no credential | `CONN-TWENTY-MCP-R002` (the bound test fails when a pin leaves the 0.16 line or the lock resolves another line) |
+| `CONN-TWENTY-MCP-R002` | n/a: the row reads a manifest and a lock, it takes no input | n/a: the dependency set is fixed by pyproject.toml | n/a: resolution is single-threaded at build time | n/a: the manifest and the lock resolve whole or not at all | n/a: reading them is a pure read | n/a: no I/O beyond the local files | n/a: the row holds no credential | `CONN-TWENTY-MCP-R002` (the bound test fails when a pin leaves the 0.17 line or the lock resolves another line) |
+| `CONN-TWENTY-MCP-R003` | `CONN-TWENTY-MCP-R003` (a value that is no key refuses one edge) | n/a: the key is a pure function of the record value and the contract, so it needs no other service | n/a: each record is read and mapped on its own | `CONN-TWENTY-MCP-R003` (a refused edge leaves the record and its other edges in the batch) | n/a: the key node id is a pure function of the contract and the key, so a replay lands the same node | n/a: the sync budget of the SDK bounds the run | n/a: the row reads records with the existing credential | n/a: the edge is added in the same release as the SDK 0.17 move |

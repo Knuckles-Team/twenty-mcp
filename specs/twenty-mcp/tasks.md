@@ -5,4 +5,5 @@ Governing spec: [spec.md](spec.md). Design: [plan.md](plan.md). Rows: [requireme
 Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Tasks run producer first; a checked task has landed.
 
 - [x] T001 [US1] CONN-TWENTY-MCP-R001 Shared GraphQL client.
-- [x] T002 [US1] CONN-TWENTY-MCP-R002 Serve the scion-sdk 0.16 line: move the pin, relock, and bind the test.
+- [x] T002 [US1] CONN-TWENTY-MCP-R002 Serve the scion-sdk 0.17 line: move the pin, relock, and bind the test.
+- [x] T003 [US1] CONN-TWENTY-MCP-R003 Emit the customer-commitment-link reference edge for companies: declare it, declare the property, and bind the tests.

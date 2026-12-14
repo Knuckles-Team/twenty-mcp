@@ -19,6 +19,14 @@ SOURCES = (
             "params_style": "args",
         },
         records_path="data.companies",
+        edges=[
+            {
+                "relationship": "commitsService",
+                "target_field": "domainName.primaryLinkUrl",
+                "contract": "customer-commitment-link",
+                "role": "reference",
+            },
+        ],
         server="twenty-mcp",
         text_field="domainName.primaryLinkUrl",
         title_field="name",

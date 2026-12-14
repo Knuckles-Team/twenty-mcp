@@ -59,3 +59,32 @@ The fleet operator and the engine rely on this behaviour of `twenty-mcp`: The co
 | Label | Rows | Design section | Test ID | Evidence |
 |---|---|---|---|---|
 | FR-001 | `CONN-TWENTY-MCP-R001` | plan.md Production caller chain | T-001 | tests/test_twenty_gql.py::test_shared_client_two_endpoints_origin_auth_and_routing |
+
+## Cross-connector use cases
+
+### CQ-1 Which customers hold a commitment on a service?
+
+Joins Company from twenty-mcp with Contract from salesforce-agent and CmdbBusinessService from servicenow-api.
+
+- Join keys: the shared customer key `customer:{domain}` of the customer-commitment-link contract, the primary web domain in lower case; the service key `service:{name}` joins the contract to the business service.
+- OWL: `twenty:commitsService` is a sub-property of `core:coversService` with domain `core:Company` and range `core:LinkKey`; the engine derives the join over `hasLinkKey`.
+- SHACL: each Company has at most one commitsService per web domain; the key matches `customer:[a-z0-9.-]+`.
+- UQL: match (c:Company)-[:commitsService]->(k:LinkKey)<-[:commitsService]-(t:Contract) return c.name, t.name
+
+### CQ-2 Which companies have a customer account and an open opportunity?
+
+Joins Company and Opportunity from twenty-mcp with Account from salesforce-agent and Contact from nextcloud-agent.
+
+- Join keys: the shared customer key `customer:{domain}`.
+- OWL: `core:coversService` is derived over the key for each reference class.
+- SHACL: a key node has a contract and a key property, both strings, and at least one reference.
+- UQL: match (c:Company)-[:commitsService]->(k:LinkKey)<-[:commitsService]-(a:Account), (o:Opportunity)-[:opportunityFor]->(c) return c.name, count(o)
+
+### CQ-3 Which customers are covered by a commitment page?
+
+Joins Company from twenty-mcp with ConfluencePage from atlassian-agent and FactSheet from leanix-agent.
+
+- Join keys: the shared customer key `customer:{domain}` and the service key `service:{name}`.
+- OWL: `core:coversService` links each reference record to the same key node.
+- SHACL: a company with no web domain emits no key edge.
+- UQL: match (c:Company)-[:commitsService]->(k:LinkKey)<-[:commitsService]-(p:ConfluencePage) return c.name, p.title

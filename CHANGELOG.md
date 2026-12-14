@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+- The company source links each company to the customer key of its web domain through the `customer-commitment-link` contract (reference edge `commitsService`) (CONN-TWENTY-MCP-R003).
+
+### Changed
+- Moved to scion-sdk 0.17.
+
 ## [2.3.10] - 2026-12-03
 
 ### Changed

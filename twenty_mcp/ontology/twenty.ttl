@@ -60,6 +60,13 @@
     rdfs:domain core:Opportunity ;
     rdfs:range :PipelineStage .
 
+:commitsService a owl:ObjectProperty ;
+    rdfs:subPropertyOf core:coversService ;
+    rdfs:label "commits service" ;
+    rdfs:comment "Links a Company to the shared customer key of its web domain (customer-commitment-link, reference)." ;
+    rdfs:domain core:Company ;
+    rdfs:range core:LinkKey .
+
 :noteOn a owl:ObjectProperty ;
     rdfs:label "note on" ;
     rdfs:comment "Links a CrmNote to the Person, Company, or Opportunity it annotates." .
