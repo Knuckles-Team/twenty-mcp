@@ -1,0 +1,47 @@
+{
+  "topic": "twenty-mcp — the connector serves its packaged content",
+  "voice": "af_heart",
+  "speed": 165,
+  "sentences": [
+    {
+      "beat": "hook",
+      "source": "README.md",
+      "text": "Twenty CRM Customer Relationship Management system orchestrator."
+    },
+    {
+      "beat": "framing",
+      "source": "README.md",
+      "text": "twenty-mcp serves its domain over MCP as an agent-connector-sdk connector."
+    },
+    {
+      "beat": "tools",
+      "source": "README.md",
+      "text": "Built with the highest architectural standards, incorporating dynamic facades, custom API routing, and FastMCP tool decoration."
+    },
+    {
+      "beat": "tools",
+      "source": "README.md",
+      "text": "FastMCP Declarative Tools: Fast, native schema registration with full inline validation."
+    },
+    {
+      "beat": "connect",
+      "source": "README.md",
+      "text": "Scion SDK core dependency (epistemic-graph[full])."
+    },
+    {
+      "beat": "use",
+      "source": "README.md",
+      "text": "See docs/overview.md or docs/concepts.md for deeper operational examples."
+    },
+    {
+      "beat": "start",
+      "source": "README.md",
+      "text": "Battle-Tested Resilience: Out-of-the-box credential authentication, connection polling, and request retry strategies."
+    },
+    {
+      "beat": "start",
+      "source": "README.md",
+      "text": "This MCP server supports dynamic toolset selection and visibility filtering at runtime."
+    }
+  ]
+}
