@@ -279,6 +279,10 @@ None. The constitution check passed.
 ## Production caller chain
 
 - `CONN-TWENTY-MCP-CONNECTOR-CONTENT-R001`: `twenty-mcp` in `pyproject.toml` runs `scion_sdk.cli:serve`, which builds the server from the `scion_sdk.connector` entry point `twenty_mcp:connector` (`twenty_mcp/__init__.py:8`); the SDK `Connector` then lists the packaged skills, ontology and prompts.
+- `CONN-TWENTY-MCP-CONNECTOR-CONTENT-R005`: MCP `prompts/list` -> `twenty_mcp/prompts/twenty-crm-administrator.json` served by the SDK from the package.
+- `CONN-TWENTY-MCP-CONNECTOR-CONTENT-R006`: MCP `prompts/list` -> `twenty_mcp/prompts/twenty-data-steward.json` served by the SDK from the package.
+- `CONN-TWENTY-MCP-CONNECTOR-CONTENT-R007`: MCP `prompts/list` -> `twenty_mcp/prompts/twenty-operator.json` served by the SDK from the package.
+- `CONN-TWENTY-MCP-CONNECTOR-CONTENT-R008`: MCP `prompts/list` -> `twenty_mcp/prompts/twenty-sales-representative.json` served by the SDK from the package.
 
 ## Cross-repo seams
 

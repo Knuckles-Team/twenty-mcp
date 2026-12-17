@@ -8,3 +8,7 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Tasks run p
 - [x] T002 [US2] CONN-TWENTY-MCP-CONNECTOR-CONTENT-R002 Surface completeness.
 - [x] T003 [US1] CONN-TWENTY-MCP-CONNECTOR-CONTENT-R003 Pack extends only the core ontology.
 - [ ] T004 [US1] CONN-TWENTY-MCP-CONNECTOR-CONTENT-R004 Serve the surface through the package aggregator: keep the declaration module as the re-export, keep the served surface byte-identical and bind the differential test.
+- [ ] T005 [US1] CONN-TWENTY-MCP-CONNECTOR-CONTENT-R005 CRM administrator agent: keep the workspace schema, access and integrations correct and documented.
+- [ ] T006 [US1] CONN-TWENTY-MCP-CONNECTOR-CONTENT-R006 Data steward agent: keep CRM data clean, de-duplicated and mirrored in the knowledge graph.
+- [ ] T007 [US1] CONN-TWENTY-MCP-CONNECTOR-CONTENT-R007 Twenty operator agent.
+- [ ] T008 [US1] CONN-TWENTY-MCP-CONNECTOR-CONTENT-R008 Sales representative agent.
