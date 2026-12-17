@@ -13,3 +13,4 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Tasks run p
 - [ ] T007 [US1] CONN-TWENTY-MCP-CONNECTOR-CONTENT-R007 Twenty operator agent.
 - [ ] T008 [US1] CONN-TWENTY-MCP-CONNECTOR-CONTENT-R008 Sales representative agent.
 - [ ] T009 [US1] CONN-TWENTY-MCP-CONNECTOR-CONTENT-R009 The connector declares what it provides to the core.
+- [ ] T010 [US1] CONN-TWENTY-MCP-CONNECTOR-CONTENT-R010 Every hand-written tool states its effect: read, write or destructive.
