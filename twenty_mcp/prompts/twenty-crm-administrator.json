@@ -62,7 +62,11 @@
         "twenty_delete_metadata_field",
         "twenty_delete_metadata_object",
         "twenty_graphql",
-        "twenty_provision_api_key"
+        "twenty_provision_api_key",
+        "twenty_request_metadata",
+        "twenty_exchange_oauth_token",
+        "twenty_refresh_oauth_token",
+        "twenty_client_credentials_oauth_token"
       ],
       "never": [
         "Never drop an object, field or relation without the owner's approval; it destroys stored data.",

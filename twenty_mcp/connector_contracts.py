@@ -2133,8 +2133,19 @@ ROLES = (
 #: What each hand-written tool does: read, write (adds or edits, recoverable) or destructive
 #: (overwrites, deletes, sends, runs code or changes access); served as the tool's annotations.
 EFFECTS = {
+    "twenty_client_credentials_oauth_token": "destructive",
+    "twenty_create_company": "write",
+    "twenty_create_opportunity": "write",
+    "twenty_create_person": "write",
     "twenty_discover_graphql_schema": "read",
+    "twenty_exchange_oauth_token": "destructive",
     "twenty_graphql": "destructive",
     "twenty_ingest_records": "write",
     "twenty_provision_api_key": "destructive",
+    "twenty_refresh_oauth_token": "destructive",
+    "twenty_request_metadata": "destructive",
+    "twenty_update_company": "write",
+    "twenty_update_opportunity": "write",
+    "twenty_update_person": "write",
+    "twenty_validate_webhook_signature": "read",
 }
