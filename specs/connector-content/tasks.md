@@ -12,3 +12,4 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Tasks run p
 - [ ] T006 [US1] CONN-TWENTY-MCP-CONNECTOR-CONTENT-R006 Data steward agent: keep CRM data clean, de-duplicated and mirrored in the knowledge graph.
 - [ ] T007 [US1] CONN-TWENTY-MCP-CONNECTOR-CONTENT-R007 Twenty operator agent.
 - [ ] T008 [US1] CONN-TWENTY-MCP-CONNECTOR-CONTENT-R008 Sales representative agent.
+- [ ] T009 [US1] CONN-TWENTY-MCP-CONNECTOR-CONTENT-R009 Every hand-written tool states its effect: read, write or destructive.

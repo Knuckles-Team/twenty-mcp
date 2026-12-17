@@ -2129,3 +2129,12 @@ ROLES = (
         ),
     ),
 )
+
+#: What each hand-written tool does: read, write (adds or edits, recoverable) or destructive
+#: (overwrites, deletes, sends, runs code or changes access); served as the tool's annotations.
+EFFECTS = {
+    "twenty_discover_graphql_schema": "read",
+    "twenty_graphql": "destructive",
+    "twenty_ingest_records": "write",
+    "twenty_provision_api_key": "destructive",
+}
