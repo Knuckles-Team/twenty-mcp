@@ -1,17 +1,23 @@
-# twenty-mcp
+# Twenty CRM
 
-Twenty CRM **REST/GraphQL API + MCP Server** for the scion-sdk ecosystem —
-a typed, deterministic tool surface and Pydantic-AI agent for the Twenty
-customer-relationship-management platform.
+Connects Twenty CRM so you can look up companies and people, create opportunities, update records, and find duplicates.
 
-!!! info "Official documentation"
-    This site is the canonical reference for `twenty-mcp`, maintained alongside every
-    release.
+**Ask your agent**
 
-[![PyPI](https://img.shields.io/pypi/v/twenty-mcp)](https://pypi.org/project/twenty-mcp/)
-![MCP Server](https://badge.mcpx.dev?type=server 'MCP Server')
-[![License](https://img.shields.io/pypi/l/twenty-mcp)](https://github.com/Knuckles-Team/twenty-mcp/blob/main/LICENSE)
-[![GitHub](https://img.shields.io/badge/source-GitHub-181717?logo=github)](https://github.com/Knuckles-Team/twenty-mcp)
+- Which companies did we contact this month?
+- Show the open opportunities for the north region.
+- Update the phone number for this contact.
+
+**Use it through Arbora.** Connect your assistant once with `arbora plugin install --harness <your harness>`,
+then ask in plain words, or look for its tools with `find(intent="Twenty CRM tools")`. [How to use Arbora](/use/).
+
+**Install it on its own**
+
+```
+pip install twenty-mcp
+```
+
+**What needs your approval.** Anything that changes data asks first, for example `twenty_create_company`, `twenty_update_company`, `twenty_delete_company`, `twenty_create_person`.
 
 ## Overview
 
