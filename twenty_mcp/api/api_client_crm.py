@@ -208,8 +208,14 @@ class CrmApi(ApiClientBase):
     # --- GraphQL Core API ---
 
     @destructive_operation
-    def execute_gql(self, query: str, variables: dict[str, Any] | None = None) -> dict:
-        """Execute arbitrary GraphQL queries on core and custom schemas."""
-        return self.request(
-            "POST", "/graphql", data={"query": query, "variables": variables}
-        )
+    def execute_gql(
+        self,
+        query: str,
+        variables: dict[str, Any] | None = None,
+        operation_name: str | None = None,
+    ) -> dict:
+        """Run a GraphQL mutation, or any other document, on the workspace schema."""
+        body: dict[str, Any] = {"query": query, "variables": variables}
+        if operation_name:
+            body["operationName"] = operation_name
+        return self.request("POST", "/graphql", data=body)

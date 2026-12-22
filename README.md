@@ -78,7 +78,7 @@ _Auto-generated from the live MCP server — do not edit by hand._
 | MCP Tool | Toggle Env Var | Description |
 |----------|----------------|-------------|
 | `twenty_discover_graphql_schema` | `GRAPHQLTOOL` | Discover Twenty's underlying object/field/relation metadata (meta-model). |
-| `twenty_graphql` | `GRAPHQLTOOL` | Execute raw GraphQL queries and mutations natively on Twenty. |
+| `twenty_graphql` | `GRAPHQLTOOL` | Read from Twenty with a GraphQL query; `twenty_execute_gql` runs a mutation. |
 | `twenty_mcp_crm` | `CRMTOOL` | Manage Twenty MCP crm operations. |
 | `twenty_mcp_metadata` | `METADATATOOL` | Manage Twenty MCP metadata schema operations. |
 | `twenty_mcp_oauth` | `OAUTHTOOL` | Manage Twenty MCP OAuth and Webhooks operations. |
@@ -110,7 +110,7 @@ _Auto-generated from the live MCP server — do not edit by hand._
 | `twenty_delete_person` | `CRM_APITOOL` | Delete a contact by ID. |
 | `twenty_delete_record` | `CRM_APITOOL` | Delete a record by ID for any custom or built-in object. |
 | `twenty_exchange_oauth_token` | `OAUTH_APITOOL` | Exchange an authorization code for access and refresh tokens. |
-| `twenty_execute_gql` | `CRM_APITOOL` | Execute arbitrary GraphQL queries on core and custom schemas. |
+| `twenty_execute_gql` | `CRM_APITOOL` | Run a GraphQL mutation, or any other document, on the workspace schema. |
 | `twenty_find_duplicates` | `CRM_APITOOL` | Find duplicate records for an object by data payload or record IDs. |
 | `twenty_find_records` | `CRM_APITOOL` | Ergonomic record search wrapper mapping to Twenty REST query params. |
 | `twenty_get_companies` | `CRM_APITOOL` | Get CRM companies. |

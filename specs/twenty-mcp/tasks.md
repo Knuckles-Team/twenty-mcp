@@ -8,3 +8,4 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Tasks run p
 - [x] T002 [US1] CONN-TWENTY-MCP-R002 Serve the scion-sdk 0.17 line: move the pin, relock, and bind the test.
 - [x] T003 [US1] CONN-TWENTY-MCP-R003 Emit the customer-commitment-link reference edge for companies: declare it, declare the property, and bind the tests.
 - [x] T005 [US1] CONN-TWENTY-MCP-R005 Declare and serve the effect of every tool, close the OAuth discovery reply, and bind the tests.
+- [x] T006 [US1] CONN-TWENTY-MCP-R006 Give `twenty_graphql` the query-only client and bind the tests.

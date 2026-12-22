@@ -35,7 +35,6 @@ DESTRUCTIVE = {
     "twenty_client_credentials_oauth_token",
     "twenty_exchange_oauth_token",
     "twenty_execute_gql",
-    "twenty_graphql",
     "twenty_provision_api_key",
     "twenty_refresh_oauth_token",
     "twenty_register_oauth_client",
@@ -66,6 +65,7 @@ READS = {
     "twenty_get_person",
     "twenty_get_record",
     "twenty_get_records",
+    "twenty_graphql",
     "twenty_validate_webhook_signature",
 }
 

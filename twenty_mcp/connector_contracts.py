@@ -954,10 +954,14 @@ CONTRACTS = (
                     Refusal(
                         "INVALID_ARGUMENT", "the upstream system rejects the input"
                     ),
+                    Refusal(
+                        "GRAPHQL_MUTATION_REFUSED",
+                        "the document holds a mutation or a subscription",
+                    ),
                 ),
             ),
         ),
-        description="Look up a GraphQL type, then run a query or mutation.",
+        description="Look up a GraphQL type, then run a query.",
     ),
     ToolUseContract(
         "twenty-run-gql",
@@ -980,6 +984,7 @@ CONTRACTS = (
                 params=(
                     "query",
                     "variables",
+                    "operation_name",
                 ),
                 result=("data",),
                 refusals=(
