@@ -3,14 +3,17 @@
 from fastmcp import Context, FastMCP
 from fastmcp.dependencies import Depends
 from pydantic import Field
+from scion_sdk.mcp.destructive import destructive_operation
 
 from twenty_mcp.auth import get_client
+from twenty_mcp.tool_effects import DESTRUCTIVE
 
 
 def register_metadata_tools(mcp: FastMCP):
     """Register Twenty MCP metadata tools."""
 
-    @mcp.tool(tags={"metadata"})
+    @mcp.tool(tags={"metadata"}, annotations=DESTRUCTIVE)
+    @destructive_operation
     async def twenty_mcp_metadata(
         action: str = Field(
             description="Action to perform. e.g. 'get_metadata', 'get_metadata_objects', 'get_metadata_object', 'create_metadata_object', 'update_metadata_object', 'delete_metadata_object', 'create_metadata_field', 'update_metadata_field', 'delete_metadata_field', 'create_metadata_relation', 'delete_metadata_relation'."

@@ -1,5 +1,7 @@
 from typing import Any
 
+from scion_sdk.mcp.destructive import destructive_operation
+
 from twenty_mcp.api.api_client_base import ApiClientBase
 
 
@@ -20,10 +22,12 @@ class CrmApi(ApiClientBase):
             "GET", f"{self.api_prefix}/{object_name}/{record_id}", params=params
         )
 
+    @destructive_operation
     def create_record(self, object_name: str, data: dict[str, Any]) -> dict:
         """Create a new record for any custom or built-in object."""
         return self.request("POST", f"{self.api_prefix}/{object_name}", data=data)
 
+    @destructive_operation
     def update_record(
         self, object_name: str, record_id: str, data: dict[str, Any]
     ) -> dict:
@@ -32,12 +36,14 @@ class CrmApi(ApiClientBase):
             "PATCH", f"{self.api_prefix}/{object_name}/{record_id}", data=data
         )
 
+    @destructive_operation
     def delete_record(self, object_name: str, record_id: str) -> dict:
         """Delete a record by ID for any custom or built-in object."""
         return self.request("DELETE", f"{self.api_prefix}/{object_name}/{record_id}")
 
     # --- Batch REST Operations (Max 60 records) ---
 
+    @destructive_operation
     def batch_create_records(
         self, object_name: str, records: list[dict[str, Any]]
     ) -> dict:
@@ -46,6 +52,7 @@ class CrmApi(ApiClientBase):
             raise ValueError("Batch size cannot exceed 60 records.")
         return self.request("POST", f"{self.api_prefix}/{object_name}", data=records)
 
+    @destructive_operation
     def batch_update_records(
         self, object_name: str, records: list[dict[str, Any]]
     ) -> dict:
@@ -54,6 +61,7 @@ class CrmApi(ApiClientBase):
             raise ValueError("Batch size cannot exceed 60 records.")
         return self.request("PATCH", f"{self.api_prefix}/{object_name}", data=records)
 
+    @destructive_operation
     def batch_delete_records(self, object_name: str, record_ids: list[str]) -> dict:
         """Batch delete up to 60 records by ID for any object."""
         if len(record_ids) > 60:
@@ -72,6 +80,7 @@ class CrmApi(ApiClientBase):
         """Get a specific contact by ID."""
         return self.get_record("people", person_id)
 
+    @destructive_operation
     def create_person(
         self, first_name: str, last_name: str, email: str | None = None, **kwargs
     ) -> dict:
@@ -82,10 +91,12 @@ class CrmApi(ApiClientBase):
         data.update(kwargs)
         return self.create_record("people", data)
 
+    @destructive_operation
     def update_person(self, person_id: str, data: dict[str, Any]) -> dict:
         """Update a contact's fields."""
         return self.update_record("people", person_id, data)
 
+    @destructive_operation
     def delete_person(self, person_id: str) -> dict:
         """Delete a contact by ID."""
         return self.delete_record("people", person_id)
@@ -100,6 +111,7 @@ class CrmApi(ApiClientBase):
         """Get a specific company by ID."""
         return self.get_record("companies", company_id)
 
+    @destructive_operation
     def create_company(self, name: str, domain: str | None = None, **kwargs) -> dict:
         """Create a company in CRM."""
         data: dict[str, Any] = {"name": name}
@@ -108,10 +120,12 @@ class CrmApi(ApiClientBase):
         data.update(kwargs)
         return self.create_record("companies", data)
 
+    @destructive_operation
     def update_company(self, company_id: str, data: dict[str, Any]) -> dict:
         """Update a company's fields by ID."""
         return self.update_record("companies", company_id, data)
 
+    @destructive_operation
     def delete_company(self, company_id: str) -> dict:
         """Delete a company by ID."""
         return self.delete_record("companies", company_id)
@@ -126,6 +140,7 @@ class CrmApi(ApiClientBase):
         """Get a specific opportunity by ID."""
         return self.get_record("opportunities", opportunity_id)
 
+    @destructive_operation
     def create_opportunity(
         self, name: str, amount: float | None = None, **kwargs
     ) -> dict:
@@ -136,10 +151,12 @@ class CrmApi(ApiClientBase):
         data.update(kwargs)
         return self.create_record("opportunities", data)
 
+    @destructive_operation
     def update_opportunity(self, opportunity_id: str, data: dict[str, Any]) -> dict:
         """Update an opportunity's fields by ID."""
         return self.update_record("opportunities", opportunity_id, data)
 
+    @destructive_operation
     def delete_opportunity(self, opportunity_id: str) -> dict:
         """Delete an opportunity by ID."""
         return self.delete_record("opportunities", opportunity_id)
@@ -190,8 +207,15 @@ class CrmApi(ApiClientBase):
 
     # --- GraphQL Core API ---
 
-    def execute_gql(self, query: str, variables: dict[str, Any] | None = None) -> dict:
-        """Execute arbitrary GraphQL queries on core and custom schemas."""
-        return self.request(
-            "POST", "/graphql", data={"query": query, "variables": variables}
-        )
+    @destructive_operation
+    def execute_gql(
+        self,
+        query: str,
+        variables: dict[str, Any] | None = None,
+        operation_name: str | None = None,
+    ) -> dict:
+        """Run a GraphQL mutation, or any other document, on the workspace schema."""
+        body: dict[str, Any] = {"query": query, "variables": variables}
+        if operation_name:
+            body["operationName"] = operation_name
+        return self.request("POST", "/graphql", data=body)

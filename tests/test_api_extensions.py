@@ -161,8 +161,10 @@ def test_oauth_api(mock_send):
     res = client.register_oauth_client("My App", ["https://app/callback"])
     assert res == {"client_id": "123"}
 
+    metadata = {"issuer": "http://localhost:3000", "scopes_supported": ["api"]}
+    mock_resp.json.return_value = {**metadata, "client_secret": "not served"}
     res = client.get_oauth_discovery()
-    assert res == {"client_id": "123"}
+    assert res == metadata
 
     # Mock form response
     mock_resp_form = MagicMock()

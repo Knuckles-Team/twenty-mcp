@@ -19,6 +19,7 @@ from twenty_mcp.kg_ingest import (
     ingest_opportunities,
     ingest_people,
 )
+from twenty_mcp.tool_effects import OWN_WRITE
 
 _OBJECTS = {
     "people": ("get_people", ingest_people),
@@ -32,7 +33,7 @@ def register_ingest_tools(mcp: FastMCP):
     CONCEPT:AU-KG.ingest.enterprise-source-extractor
     """
 
-    @mcp.tool(tags={"kg", "ingest"})
+    @mcp.tool(tags={"kg", "ingest"}, annotations=OWN_WRITE)
     async def twenty_ingest_records(
         object_name: str = Field(
             default="people",

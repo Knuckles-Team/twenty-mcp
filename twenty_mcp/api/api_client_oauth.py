@@ -1,14 +1,16 @@
-import hashlib
-import hmac
 from typing import Any
 from urllib.parse import urljoin
 
+from scion_sdk.mcp.destructive import destructive_operation
+
 from twenty_mcp.api.api_client_base import ApiClientBase
+from twenty_mcp.api.oauth_models import OauthDiscovery
 
 
 class OauthApi(ApiClientBase):
-    """OAuth API for dynamic client registration, token operations, and webhook validation."""
+    """OAuth API for dynamic client registration and token operations."""
 
+    @destructive_operation
     def register_oauth_client(
         self,
         client_name: str,
@@ -29,9 +31,14 @@ class OauthApi(ApiClientBase):
         return self.request("POST", "/oauth/register", data=data)
 
     def get_oauth_discovery(self) -> dict:
-        """Fetch the standard OAuth configuration server discovery metadata."""
-        return self.request("GET", "/.well-known/oauth-authorization-server")
+        """Fetch the standard OAuth configuration server discovery metadata.
 
+        The reply holds the fields of :class:`OauthDiscovery` only.
+        """
+        reply = self.request("GET", "/.well-known/oauth-authorization-server")
+        return OauthDiscovery.model_validate(reply).model_dump(exclude_none=True)
+
+    @destructive_operation
     def exchange_oauth_token(
         self,
         code: str,
@@ -52,6 +59,7 @@ class OauthApi(ApiClientBase):
             data["code_verifier"] = code_verifier
         return self._post_form_urlencoded("/oauth/token", data)
 
+    @destructive_operation
     def refresh_oauth_token(
         self,
         refresh_token: str,
@@ -67,6 +75,7 @@ class OauthApi(ApiClientBase):
         }
         return self._post_form_urlencoded("/oauth/token", data)
 
+    @destructive_operation
     def client_credentials_oauth_token(
         self,
         client_id: str,
@@ -99,19 +108,3 @@ class OauthApi(ApiClientBase):
             return response.json()
         except Exception:
             return {"status": "success", "text": response.text}
-
-    # --- Static Webhook Validation Helper ---
-
-    @staticmethod
-    def validate_webhook_signature(
-        payload: str,
-        signature: str,
-        timestamp: str,
-        secret: str,
-    ) -> bool:
-        """Validate an incoming webhook signature using HMAC SHA256 (timing safe)."""
-        string_to_sign = f"{timestamp}:{payload}"
-        expected_sig = hmac.new(
-            secret.encode("utf-8"), string_to_sign.encode("utf-8"), hashlib.sha256
-        ).hexdigest()
-        return hmac.compare_digest(expected_sig, signature)

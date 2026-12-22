@@ -42,6 +42,7 @@ def get_graphql_client(
     token: str | None = None,
     tls_profile: ResolvedTLSProfile | None = None,
     config: dict | None = None,
+    read_only: bool = False,
 ) -> Any:
     """Factory function to create the Twenty GraphQL client.
 
@@ -100,6 +101,7 @@ def get_graphql_client(
                 url=instance,
                 token=access_token.value,
                 tls_profile=profile,
+                read_only=read_only,
             )
         except Exception as e:
             logger.error(
@@ -113,4 +115,11 @@ def get_graphql_client(
 
     # --- Path 2: Fixed Credentials (TWENTY_TOKEN) — token may be empty ---
     logger.info("Using fixed credentials for Twenty GraphQL API")
-    return GraphQL(url=instance, token=token or None, tls_profile=profile)
+    return GraphQL(
+        url=instance, token=token or None, tls_profile=profile, read_only=read_only
+    )
+
+
+def get_graphql_query_client():
+    """The GraphQL client that sends queries only."""
+    return get_graphql_client(read_only=True)

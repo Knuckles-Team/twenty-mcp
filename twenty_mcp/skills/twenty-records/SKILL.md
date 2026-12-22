@@ -28,7 +28,7 @@ One set of tools serves every object because Twenty exposes each object at the s
 ## Prerequisites & environment
 Connect to the **`twenty-mcp`** MCP server. It needs `TWENTY_URL` (workspace base URL) and `TWENTY_TOKEN`
 (API key or access token). Every tool is a typed, per-operation call; there is no `action` argument.
-Tools that delete or drop data are marked destructive and need an explicit `confirm`.
+Tools that create, change or delete data, or that issue a credential, are marked destructive. A call needs the owner's approval; a typed one also needs `confirm`.
 
 ## Steps
 

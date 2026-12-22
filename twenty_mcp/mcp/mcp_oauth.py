@@ -3,14 +3,17 @@
 from fastmcp import Context, FastMCP
 from fastmcp.dependencies import Depends
 from pydantic import Field
+from scion_sdk.mcp.destructive import destructive_operation
 
 from twenty_mcp.auth import get_client
+from twenty_mcp.tool_effects import DESTRUCTIVE
 
 
 def register_oauth_tools(mcp: FastMCP):
     """Register Twenty MCP OAuth tools."""
 
-    @mcp.tool(tags={"oauth"})
+    @mcp.tool(tags={"oauth"}, annotations=DESTRUCTIVE)
+    @destructive_operation
     async def twenty_mcp_oauth(
         action: str = Field(
             description="Action to perform. e.g. 'register_oauth_client', 'get_oauth_discovery', 'exchange_oauth_token', 'refresh_oauth_token', 'client_credentials_oauth_token', 'validate_webhook_signature'."

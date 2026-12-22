@@ -45,6 +45,7 @@ class GraphQL:
         core_path: str = "/metadata",
         tls_profile: ResolvedTLSProfile | None = None,
         debug: bool = False,
+        read_only: bool = False,
     ):
         if not url:
             raise MissingParameterError("URL is required")
@@ -57,6 +58,8 @@ class GraphQL:
         self.core_path = core_path
         self.tls_profile = tls_profile or resolve_tls_profile("twenty")
         self.debug = debug
+        #: Refuse a document that holds a mutation or a subscription.
+        self.read_only = read_only
 
         logging.basicConfig(
             level=logging.DEBUG if debug else logging.ERROR,
@@ -89,6 +92,7 @@ class GraphQL:
             headers={"Origin": self.origin},
             tls_profile=self.tls_profile,
             fetch_schema=False,
+            read_only=self.read_only,
         )
 
     def execute_gql(

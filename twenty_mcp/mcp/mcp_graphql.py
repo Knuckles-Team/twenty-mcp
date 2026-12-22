@@ -8,15 +8,19 @@ from typing import Any
 from fastmcp import Context, FastMCP
 from fastmcp.dependencies import Depends
 from pydantic import Field
+from scion_sdk.mcp.destructive import destructive_operation
+from scion_sdk.transports.graphql import GraphQLMutationRefused
+
+from twenty_mcp.tool_effects import DESTRUCTIVE, READ
 
 
 def register_graphql_tools(mcp: FastMCP):
-    from twenty_mcp.auth import get_graphql_client
+    from twenty_mcp.auth import get_graphql_client, get_graphql_query_client
 
-    @mcp.tool(tags={"graphql"})
+    @mcp.tool(tags={"graphql"}, annotations=READ)
     async def twenty_graphql(
         query: str = Field(
-            description="The raw GraphQL query or mutation string to execute against the Twenty API."
+            description="The GraphQL query. A mutation or subscription is refused."
         ),
         variables: str = Field(
             default="{}",
@@ -26,12 +30,12 @@ def register_graphql_tools(mcp: FastMCP):
             default=None,
             description="Optional operation name if executing a specific query within the document.",
         ),
-        client=Depends(get_graphql_client),
+        client=Depends(get_graphql_query_client),
         ctx: Context | None = Field(
             default=None, description="MCP context for progress reporting"
         ),
     ) -> Any:
-        """Execute raw GraphQL queries and mutations natively on Twenty."""
+        """Read from Twenty with a GraphQL query; ``twenty_execute_gql`` runs a mutation."""
         if ctx:
             await ctx.info("Executing Twenty GraphQL query...")
         import json
@@ -45,10 +49,15 @@ def register_graphql_tools(mcp: FastMCP):
             return client.execute_gql(
                 query_str=query, variables=vars_dict, operation_name=operation_name
             )
+        except GraphQLMutationRefused as refused:
+            return {
+                "error": refused.code,
+                "detail": "This tool runs queries only. Use twenty_execute_gql.",
+            }
         except Exception as e:
             return {"error": f"GraphQL execution failed: {type(e).__name__}"}
 
-    @mcp.tool(tags={"graphql"})
+    @mcp.tool(tags={"graphql"}, annotations=READ)
     async def twenty_discover_graphql_schema(
         type_name: str | None = Field(
             default=None,
@@ -129,7 +138,8 @@ def register_graphql_tools(mcp: FastMCP):
         except Exception as e:
             return {"error": f"Failed to discover Twenty metadata: {type(e).__name__}"}
 
-    @mcp.tool(tags={"graphql", "auth"})
+    @mcp.tool(tags={"graphql", "auth"}, annotations=DESTRUCTIVE)
+    @destructive_operation
     async def twenty_provision_api_key(
         email: str = Field(description="Twenty user email to authenticate as."),
         password: str = Field(description="Twenty user password."),
