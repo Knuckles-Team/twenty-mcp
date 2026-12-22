@@ -8,12 +8,16 @@ from typing import Any
 from fastmcp import Context, FastMCP
 from fastmcp.dependencies import Depends
 from pydantic import Field
+from scion_sdk.mcp.destructive import destructive_operation
+
+from twenty_mcp.tool_effects import DESTRUCTIVE, READ
 
 
 def register_graphql_tools(mcp: FastMCP):
     from twenty_mcp.auth import get_graphql_client
 
-    @mcp.tool(tags={"graphql"})
+    @mcp.tool(tags={"graphql"}, annotations=DESTRUCTIVE)
+    @destructive_operation
     async def twenty_graphql(
         query: str = Field(
             description="The raw GraphQL query or mutation string to execute against the Twenty API."
@@ -48,7 +52,7 @@ def register_graphql_tools(mcp: FastMCP):
         except Exception as e:
             return {"error": f"GraphQL execution failed: {type(e).__name__}"}
 
-    @mcp.tool(tags={"graphql"})
+    @mcp.tool(tags={"graphql"}, annotations=READ)
     async def twenty_discover_graphql_schema(
         type_name: str | None = Field(
             default=None,
@@ -129,7 +133,8 @@ def register_graphql_tools(mcp: FastMCP):
         except Exception as e:
             return {"error": f"Failed to discover Twenty metadata: {type(e).__name__}"}
 
-    @mcp.tool(tags={"graphql", "auth"})
+    @mcp.tool(tags={"graphql", "auth"}, annotations=DESTRUCTIVE)
+    @destructive_operation
     async def twenty_provision_api_key(
         email: str = Field(description="Twenty user email to authenticate as."),
         password: str = Field(description="Twenty user password."),

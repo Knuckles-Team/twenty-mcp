@@ -110,6 +110,10 @@ CONTRACTS = (
                     Refusal(
                         "NOT_FOUND", "no record, object or schema element has the id"
                     ),
+                    Refusal(
+                        "CONFIRMATION_REQUIRED",
+                        "the caller has not confirmed the destructive call",
+                    ),
                 ),
             ),
             ToolStep(
@@ -166,6 +170,10 @@ CONTRACTS = (
                     ),
                     Refusal(
                         "NOT_FOUND", "no record, object or schema element has the id"
+                    ),
+                    Refusal(
+                        "CONFIRMATION_REQUIRED",
+                        "the caller has not confirmed the destructive call",
                     ),
                 ),
             ),
@@ -290,6 +298,10 @@ CONTRACTS = (
                     Refusal(
                         "NOT_FOUND", "no record, object or schema element has the id"
                     ),
+                    Refusal(
+                        "CONFIRMATION_REQUIRED",
+                        "the caller has not confirmed the destructive call",
+                    ),
                 ),
             ),
             ToolStep(
@@ -346,6 +358,10 @@ CONTRACTS = (
                     ),
                     Refusal(
                         "NOT_FOUND", "no record, object or schema element has the id"
+                    ),
+                    Refusal(
+                        "CONFIRMATION_REQUIRED",
+                        "the caller has not confirmed the destructive call",
                     ),
                 ),
             ),
@@ -470,6 +486,10 @@ CONTRACTS = (
                     Refusal(
                         "NOT_FOUND", "no record, object or schema element has the id"
                     ),
+                    Refusal(
+                        "CONFIRMATION_REQUIRED",
+                        "the caller has not confirmed the destructive call",
+                    ),
                 ),
             ),
             ToolStep(
@@ -526,6 +546,10 @@ CONTRACTS = (
                     ),
                     Refusal(
                         "NOT_FOUND", "no record, object or schema element has the id"
+                    ),
+                    Refusal(
+                        "CONFIRMATION_REQUIRED",
+                        "the caller has not confirmed the destructive call",
                     ),
                 ),
             ),
@@ -672,6 +696,10 @@ CONTRACTS = (
                     Refusal(
                         "NOT_FOUND", "no record, object or schema element has the id"
                     ),
+                    Refusal(
+                        "CONFIRMATION_REQUIRED",
+                        "the caller has not confirmed the destructive call",
+                    ),
                 ),
             ),
             ToolStep(
@@ -691,6 +719,10 @@ CONTRACTS = (
                     ),
                     Refusal(
                         "NOT_FOUND", "no record, object or schema element has the id"
+                    ),
+                    Refusal(
+                        "CONFIRMATION_REQUIRED",
+                        "the caller has not confirmed the destructive call",
                     ),
                 ),
             ),
@@ -781,6 +813,10 @@ CONTRACTS = (
                     Refusal(
                         "NOT_FOUND", "no record, object or schema element has the id"
                     ),
+                    Refusal(
+                        "CONFIRMATION_REQUIRED",
+                        "the caller has not confirmed the destructive call",
+                    ),
                 ),
             ),
         ),
@@ -827,6 +863,10 @@ CONTRACTS = (
                     ),
                     Refusal(
                         "NOT_FOUND", "no record, object or schema element has the id"
+                    ),
+                    Refusal(
+                        "CONFIRMATION_REQUIRED",
+                        "the caller has not confirmed the destructive call",
                     ),
                 ),
             ),
@@ -948,6 +988,10 @@ CONTRACTS = (
                     ),
                     Refusal(
                         "INVALID_ARGUMENT", "the upstream system rejects the input"
+                    ),
+                    Refusal(
+                        "CONFIRMATION_REQUIRED",
+                        "the caller has not confirmed the destructive call",
                     ),
                 ),
             ),
@@ -1095,6 +1139,10 @@ CONTRACTS = (
                     Refusal(
                         "NOT_FOUND", "no record, object or schema element has the id"
                     ),
+                    Refusal(
+                        "CONFIRMATION_REQUIRED",
+                        "the caller has not confirmed the destructive call",
+                    ),
                 ),
             ),
         ),
@@ -1130,6 +1178,10 @@ CONTRACTS = (
                     Refusal(
                         "NOT_FOUND", "no record, object or schema element has the id"
                     ),
+                    Refusal(
+                        "CONFIRMATION_REQUIRED",
+                        "the caller has not confirmed the destructive call",
+                    ),
                 ),
             ),
             ToolStep(
@@ -1146,6 +1198,10 @@ CONTRACTS = (
                     Refusal(
                         "NOT_FOUND", "no record, object or schema element has the id"
                     ),
+                    Refusal(
+                        "CONFIRMATION_REQUIRED",
+                        "the caller has not confirmed the destructive call",
+                    ),
                 ),
             ),
             ToolStep(
@@ -1161,6 +1217,10 @@ CONTRACTS = (
                     ),
                     Refusal(
                         "NOT_FOUND", "no record, object or schema element has the id"
+                    ),
+                    Refusal(
+                        "CONFIRMATION_REQUIRED",
+                        "the caller has not confirmed the destructive call",
                     ),
                 ),
             ),
@@ -1219,6 +1279,10 @@ CONTRACTS = (
                     Refusal(
                         "NOT_FOUND", "no record, object or schema element has the id"
                     ),
+                    Refusal(
+                        "CONFIRMATION_REQUIRED",
+                        "the caller has not confirmed the destructive call",
+                    ),
                 ),
             ),
             ToolStep(
@@ -1254,6 +1318,10 @@ CONTRACTS = (
                     Refusal(
                         "NOT_FOUND", "no record, object or schema element has the id"
                     ),
+                    Refusal(
+                        "CONFIRMATION_REQUIRED",
+                        "the caller has not confirmed the destructive call",
+                    ),
                 ),
             ),
             ToolStep(
@@ -1288,6 +1356,10 @@ CONTRACTS = (
                     ),
                     Refusal(
                         "NOT_FOUND", "no record, object or schema element has the id"
+                    ),
+                    Refusal(
+                        "CONFIRMATION_REQUIRED",
+                        "the caller has not confirmed the destructive call",
                     ),
                 ),
             ),
@@ -1417,6 +1489,10 @@ CONTRACTS = (
                     Refusal(
                         "NOT_FOUND", "no record, object or schema element has the id"
                     ),
+                    Refusal(
+                        "CONFIRMATION_REQUIRED",
+                        "the caller has not confirmed the destructive call",
+                    ),
                 ),
             ),
         ),
@@ -1465,6 +1541,10 @@ CONTRACTS = (
                     Refusal(
                         "NOT_FOUND", "no record, object or schema element has the id"
                     ),
+                    Refusal(
+                        "CONFIRMATION_REQUIRED",
+                        "the caller has not confirmed the destructive call",
+                    ),
                 ),
             ),
             ToolStep(
@@ -1488,6 +1568,10 @@ CONTRACTS = (
                     ),
                     Refusal(
                         "NOT_FOUND", "no record, object or schema element has the id"
+                    ),
+                    Refusal(
+                        "CONFIRMATION_REQUIRED",
+                        "the caller has not confirmed the destructive call",
                     ),
                 ),
             ),
@@ -1533,6 +1617,10 @@ CONTRACTS = (
                     ),
                     Refusal(
                         "NOT_FOUND", "no record, object or schema element has the id"
+                    ),
+                    Refusal(
+                        "CONFIRMATION_REQUIRED",
+                        "the caller has not confirmed the destructive call",
                     ),
                 ),
             ),
@@ -2129,3 +2217,12 @@ ROLES = (
         ),
     ),
 )
+
+#: The tools whose verb or name does not show their effect. ``find_duplicates`` sends its
+#: search as a POST body; ``validate_webhook_signature`` compares a signature locally and
+#: sends no request; ``ingest_records`` reads Twenty and changes only our knowledge graph.
+EFFECTS = {
+    "twenty_find_duplicates": "read",
+    "twenty_ingest_records": "write",
+    "twenty_validate_webhook_signature": "read",
+}

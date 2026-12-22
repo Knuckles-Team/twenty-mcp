@@ -11,6 +11,10 @@ An operator calls Twenty CRM through MCP tools. Each tool maps to one API operat
 
 I searched `specs/` in this repository with `git grep -n GraphQL -- specs`. It held only the template. No spec owns the Twenty connector, so this spec is new.
 
+## Overlap check
+
+Considered: `erpnext-agent` (its leads belong to an accounting and resource planning system) and `listmonk-api` (it holds the subscribers of mailing campaigns, not companies and opportunities). Neither calls the Twenty API, so this connector does.
+
 ## Scope and interfaces
 
 The connector owns the object endpoint `/graphql` and the core endpoint `/metadata`. It sends an `Origin` header on both. It sends `Authorization` only when a token exists. The SDK owns the client mechanics. Non-goal: changing any MCP tool.

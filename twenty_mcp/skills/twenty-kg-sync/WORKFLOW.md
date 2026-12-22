@@ -18,7 +18,7 @@ graph as a node with its relationships. It never changes Twenty.
 ## Prerequisites & environment
 Connect to the **`twenty-mcp`** MCP server. It needs `TWENTY_URL` (workspace base URL) and `TWENTY_TOKEN`
 (API key or access token). Every tool is a typed, per-operation call; there is no `action` argument.
-Tools that delete or drop data are marked destructive and need an explicit `confirm`.
+`twenty_ingest_records` reads Twenty and changes only the knowledge graph, so a call needs no approval.
 A reachable graph engine is needed for the write to land. Without one the tool returns `"ingested": null`
 and still reports what it listed.
 

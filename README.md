@@ -139,7 +139,7 @@ _Auto-generated from the live MCP server — do not edit by hand._
 | `twenty_update_opportunity` | `CRM_APITOOL` | Update an opportunity's fields by ID. |
 | `twenty_update_person` | `CRM_APITOOL` | Update a contact's fields. |
 | `twenty_update_record` | `CRM_APITOOL` | Update an existing record by ID for any custom or built-in object. |
-| `twenty_validate_webhook_signature` | `OAUTH_APITOOL` | Validate an incoming webhook signature using HMAC SHA256 (timing safe). |
+| `twenty_validate_webhook_signature` | `WEBHOOK_APITOOL` | Validate an incoming webhook signature using HMAC SHA256 (timing safe). |
 
 </details>
 
