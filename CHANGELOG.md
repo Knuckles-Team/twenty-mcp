@@ -20,6 +20,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Each tool is served with the effect of its code: 31 destructive, 1 `write` (the graph ingest) and 21 read-only (CONN-TWENTY-MCP-R005).
 - Moved to scion-sdk 0.17.
 
+### Fixed
+- The wheel no longer installs the `tests` folder (CONN-TWENTY-MCP-R007).
+
 ## [2.3.10] - 2026-12-03
 
 ### Changed
