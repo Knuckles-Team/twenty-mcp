@@ -13,7 +13,7 @@ I searched `specs/` in this repository with `git grep -n GraphQL -- specs`. It h
 
 ## Overlap check
 
-Considered: `erpnext-agent` (its leads belong to an accounting and resource planning system) and `listmonk-api` (it holds the subscribers of mailing campaigns, not companies and opportunities). Neither calls the Twenty API, so this connector does.
+Considered: `erpnext-agent` (its leads belong to an accounting and resource planning system, and its contacts follow accounting records), `listmonk-api` (it sends campaigns and holds their subscribers, not companies and opportunities) and `prospector-connector` (it reads public sources and keeps nothing). None calls the Twenty API or holds the sales pipeline with consent, so this connector does.
 
 ## Scope and interfaces
 
@@ -40,18 +40,30 @@ The fleet operator and the engine rely on this behaviour of `twenty-mcp`: The co
 
 1. **Given** the `twenty-mcp` connector built from the default branch, **When** `tests/test_twenty_gql.py::test_shared_client_two_endpoints_origin_auth_and_routing` runs, **Then** `tests/test_twenty_gql.py::test_shared_client_two_endpoints_origin_auth_and_routing` shows two endpoints, Origin on both, and token-only Authorization.
 
+### User Story 2 - Prepare lawful outreach (Priority: P1)
+
+A small business imports prospects, respects every opt-out and hands won work to billing.
+
+**Acceptance Scenarios**:
+
+1. **Given** a prospect without a source, **When** it is imported, **Then** it refuses (`CONN-TWENTY-MCP-R004.2`).
+2. **Given** an opt-out, **When** the person is deleted and imported again, **Then** the suppression still applies (`CONN-TWENTY-MCP-R004.3`).
+
 ### Edge Cases
 
 - The vendor service is unreachable or rejects the credential: the connector returns the SDK typed error and never a partial result.
 - An argument outside the documented inputs is refused with the SDK typed refusal and causes no effect on the vendor service.
+- One address belongs to two people: an opt-out applies to the address, so both are suppressed (`CONN-TWENTY-MCP-R004.3`).
 
 ## Requirements
 
 - **FR-001**: Shared GraphQL client. Rows: `CONN-TWENTY-MCP-R001`.
+- **FR-002**: The customer system holds prospects, consent, suppression, drafts and the handoff. Rows: `CONN-TWENTY-MCP-R004`.
 
 ## Success Criteria
 
 - **SC-001**: `tests/test_twenty_gql.py::test_shared_client_two_endpoints_origin_auth_and_routing` shows two endpoints, Origin on both, and token-only Authorization. Rows: `CONN-TWENTY-MCP-R001`.
+- **SC-002**: No served tool of this connector sends a message. Rows: `CONN-TWENTY-MCP-R004.4`.
 
 ## Assumptions
 

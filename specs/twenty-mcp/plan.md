@@ -284,9 +284,21 @@ None. The constitution check passed.
 
 None. The rows depend only on the published `scion-sdk` package, which the connector imports.
 
+### The customer system holds prospects, consent and campaigns (CONN-TWENTY-MCP-R004)
+
+- **Owner:** this connector; the change sits in `twenty_mcp/mcp/mcp_outreach.py` (new).
+- **Cohesion:** one module `twenty_mcp/mcp/mcp_outreach.py`, one key function, no state in the connector.
+- **Dependency direction:** The tools call the client methods, and the client calls the SDK transport. Nothing imports another connector.
+- **Interface depth:** 6 rows, each with one small tool contract or one packaged file. Call sites: the served tools and their tests.
+- **Special cases:** None beyond the typed refusals of the rows.
+- **State:** None. The upstream system holds every record.
+- **Environment:** Offline tests with recorded answers; one live read needs the settings of the connector.
+
 ## Phase 2: Task approach
 
 `tasks.md` holds one task per row, producer first. Rows that depend on none run in parallel. A task is checked when its `Spec:` trailer is on the default branch.
+
+The tasks of `CONN-TWENTY-MCP-R004` follow the row order: declaration first, tools next, the packaged prompt last.
 
 ## Complexity Tracking
 
@@ -302,6 +314,8 @@ None. The constitution check passed.
 
 - `CONN-TWENTY-MCP-R001`: an MCP tool of `twenty_mcp/mcp/mcp_graphql.py` calls `execute_gql` (`twenty_mcp/api/api_client_crm.py:193`), which calls `execute_gql` of `twenty_mcp/twenty_gql.py` (`twenty_mcp/twenty_gql.py:94`); that module builds the SDK `GraphQLClient` (`twenty_mcp/twenty_gql.py:86`).
 
+The rows of `CONN-TWENTY-MCP-R004` start at the host call, reach the served tool and end at the client method that each row names.
+
 ## Cross-repo seams
 
-None. The rows depend only on the published `scion-sdk` package, which the connector imports.
+none
