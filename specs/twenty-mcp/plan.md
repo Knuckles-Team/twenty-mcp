@@ -318,4 +318,6 @@ The rows of `CONN-TWENTY-MCP-R004` start at the host call, reach the served tool
 
 ## Cross-repo seams
 
-none
+- Contract — shared vocabulary, roles and write rules: `CONN-TWENTY-MCP-R004.2`. Contract: [household-and-outreach-seam.md](contracts/household-and-outreach-seam.md).
+
+The rows depend only on the published `scion-sdk` package, which the connector imports.
