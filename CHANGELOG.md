@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.4.0] - 2026-12-22
+
 ### Breaking
 - A call that changes Twenty or issues a credential needs an approval reference, and a typed one also `confirm`. This covers every create, update, delete and batch tool, the token tools, `twenty_register_oauth_client`, `twenty_provision_api_key`, `twenty_request_metadata` and `twenty_execute_gql`. `twenty_ingest_records` still runs without an approval (CONN-TWENTY-MCP-R005).
 - `twenty_graphql` runs queries only and needs no approval. It refuses a document that holds a mutation or a subscription (`GRAPHQL_MUTATION_REFUSED`); use `twenty_execute_gql`, which now takes an `operation_name` (CONN-TWENTY-MCP-R006).
